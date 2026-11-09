@@ -1,0 +1,44 @@
+{
+  "_note": "entityList layout and viewOffset are verified on build 14196 (designer-name check, eye height 64.0 standing / ~44 crouched). boneArrayOffsetInModelState/boneStride are verified by the measured bone table (limb segment lengths). Joint indices were measured on build 14196 from two living players with `cs2wall --diagnose` (arm segments ~11-12 units, leg segments ~17-18 units); bone 0 is the root at the feet, bone 1 the pelvis.",
+  "entityList": {
+    "_what": "GetClientEntity layout: CGameEntitySystem + firstChunkPtrOffset holds 8-byte chunk pointers; each chunk holds entityStride-byte CEntityIdentity entries; chunk = index >> chunkShift; the entity instance pointer sits at identityInstancePtrOffset inside an entry.",
+    "firstChunkPtrOffset": 16,
+    "identityInstancePtrOffset": 0,
+    "chunkShift": 9,
+    "entityStride": 112,
+    "handleIndexMask": 32767
+  },
+  "aimGates": {
+    "_what": "Verification marks the user sets by hand after running the matching check. spottedTimingVerifiedBuild: set it to the game build number (14196) only after `cs2wall --aim-probe 30`, holding F9 or the mouse side button ONLY while an enemy is visible on screen, showed the spotted bit rising and falling with line of sight within a latency you accept. 0 = not verified, and 'visible only' stays locked off. If the build number changes, the mark stops matching and the lock returns.",
+    "spottedTimingVerifiedBuild": 0
+  },
+  "controllerDesignerName": "cs_player_controller",
+  "viewOffset": {
+    "_what": "The dump lists C_BaseModelEntity.m_vecViewOffset as CNetworkViewOffsetVector without its inner layout. This is where the 3 floats (x,y,z) sit relative to that field. If the z read is implausible the renderer falls back to a fixed box height.",
+    "vec3OffsetInField": 0
+  },
+  "bones": {
+    "_what": "boneArrayOffsetInModelState: pointer to the bone array lives at CSkeletonInstance.m_modelState + this value. boneStride: bytes per bone (vec3 position + float scale + quaternion). joint indices: bone index per joint for the standard CS2 player rig.",
+    "boneArrayOffsetInModelState": 128,
+    "boneStride": 32,
+    "joints": {
+      "Head": 7,
+      "Neck": 6,
+      "Chest": 5,
+      "Spine": 3,
+      "Pelvis": 1,
+      "ShoulderL": 9,
+      "ElbowL": 10,
+      "HandL": 11,
+      "ShoulderR": 13,
+      "ElbowR": 14,
+      "HandR": 15,
+      "HipL": 17,
+      "KneeL": 18,
+      "FootL": 19,
+      "HipR": 20,
+      "KneeR": 21,
+      "FootR": 22
+    }
+  }
+}
